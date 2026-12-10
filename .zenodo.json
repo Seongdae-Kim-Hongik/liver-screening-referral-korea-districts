@@ -1,0 +1,15 @@
+{
+ "title": "Analysis code: referral after liver cancer screening across Korean districts, 2018-2024",
+ "upload_type": "software",
+ "license": "MIT",
+ "access_right": "open",
+ "version": "1.0.0",
+ "creators": [
+  {
+   "name": "Kim, Seongdae",
+   "orcid": "0000-0002-1525-0091",
+   "affiliation": "SNU College, Seoul National University"
+  }
+ ],
+ "description": "Code, model settings and model list for a district-level analysis of national liver cancer screening results in Korea. No data, results or manuscript text."
+}

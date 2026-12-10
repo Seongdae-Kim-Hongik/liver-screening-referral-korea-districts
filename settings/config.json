@@ -1,0 +1,56 @@
+{
+ "ho": "study",
+ "mock": false,
+ "panel": "panel.csv",
+ "models": "models.csv",
+ "area_map": "area_map_229.csv",
+ "graphs": {
+  "g593": "graph_593.graph"
+ },
+ "n_area": 229,
+ "year_start": 2018,
+ "n_time": 7,
+ "base_rows": "r_all",
+ "base_n_rows": 1603,
+ "main_id": "M0",
+ "hyp_vars": [
+  "z_general_recipient_rate",
+  "z_university_graduate_share",
+  "z_high_risk_drinking",
+  "z_smoking_rate",
+  "z_obesity_rate",
+  "z_clinics_per100k",
+  "z_walking_rate",
+  "z_moderate_pa_rate",
+  "z_public_sport_fac_per100k"
+ ],
+ "control_vars": [
+  "z_urban_population_share",
+  "z_physicians_per_1000",
+  "z_sex_ratio",
+  "z_fiscal_autonomy",
+  "z_pop80_share"
+ ],
+ "group_denominators": {
+  "대안": 14,
+  "민감도": 12
+ },
+ "criteria": {
+  "credible_same_min": [
+   8,
+   10
+  ],
+  "same_direction_min": [
+   8,
+   10
+  ]
+ },
+ "extra_files": [
+  "../02_사양_고정.md",
+  "../스크립트/01_build_outcome.py",
+  "../스크립트/02_panel_spec.py",
+  "../산출/01_outcome.csv",
+  "../산출/01_gate.json",
+  "../산출/02_panel_log.json"
+ ]
+}
