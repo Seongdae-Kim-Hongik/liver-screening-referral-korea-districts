@@ -28,3 +28,7 @@ MIT (code only). Source statistics have their own terms of use.
 ## Archived version
 
 Version 1.0.0 is archived at https://doi.org/10.5281/zenodo.25056231
+
+## Notes
+
+No constant was added to any count. The `figures` folder on the main branch includes later changes to figure layout and the extraction of fitted values from the saved main model; they refit nothing.

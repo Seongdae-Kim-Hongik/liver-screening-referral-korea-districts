@@ -7,7 +7,22 @@ from matplotlib.colors import BoundaryNorm, ListedColormap
 B = os.environ['PROJECT_ROOT']
 F = B + '/MS/figures'; os.makedirs(F, exist_ok=True)
 rd = lambda f: list(csv.DictReader(open(f, encoding='utf-8-sig')))
-plt.rcParams.update({'font.family': 'Arial', 'font.size': 9, 'pdf.fonttype': 42})
+plt.rcParams.update({'font.family': 'Arial', 'font.size': 11, 'axes.labelsize': 12, 'xtick.labelsize': 10, 'ytick.labelsize': 10, 'pdf.fonttype': 42})
+LETTER = 36
+
+def north_and_scale(ax):
+    from matplotlib.patches import Polygon, Rectangle
+    t = ax.transAxes
+    ax.add_patch(Polygon([[0.92, 0.95], [0.885, 0.84], [0.92, 0.868]], closed=True, facecolor='black', edgecolor='black', lw=0.8, transform=t, clip_on=False))
+    ax.add_patch(Polygon([[0.92, 0.95], [0.955, 0.84], [0.92, 0.868]], closed=True, facecolor='white', edgecolor='black', lw=0.8, transform=t, clip_on=False))
+    ax.text(0.92, 0.825, 'N', transform=t, ha='center', va='top', fontsize=16, fontweight='bold')
+    (x0, x1), (y0, y1) = ax.get_xlim(), ax.get_ylim()
+    xs, ys, h = x0 + 0.56 * (x1 - x0), y0 + 0.015 * (y1 - y0), 0.012 * (y1 - y0)
+    for i, fc in enumerate(('black', 'white')):
+        ax.add_patch(Rectangle((xs + i * 50000, ys), 50000, h, facecolor=fc, edgecolor='black', lw=0.8, clip_on=False))
+    for km in (0, 50, 100):
+        ax.text(xs + km * 1000 - (9000 if km == 100 else 0), ys + h * 1.4, str(km) + (' km' if km == 100 else ''),
+                ha='left' if km == 100 else 'center', va='bottom', fontsize=8)
 N = json.load(open(B + '/산출/05_derived.json'))
 area = {int(r['area']): r['sigungu_cd'] for r in rd(B + '/키트/area_map_229.csv')}
 eff = {}
@@ -26,13 +41,8 @@ def mapax(ax, key, letter, title):
     idx = np.clip(np.searchsorted(cuts, v, side='right') - 1, 0, 6)
     shp.plot(ax=ax, color=[cols[i] for i in idx], edgecolor='#555555', linewidth=0.2)
     ax.set_axis_off(); ax.set_aspect('equal')
-    ax.text(0.0, 1.0, letter, transform=ax.transAxes, fontsize=18, fontweight='bold', va='top')
-    ax.annotate('N', xy=(0.93, 0.93), xytext=(0.93, 0.78), xycoords='axes fraction', ha='center', va='center',
-                fontsize=14, fontweight='bold', arrowprops=dict(arrowstyle='-|>', lw=2.2, color='black', mutation_scale=22))
-    x0, y0 = ax.get_xlim()[0], ax.get_ylim()[0]
-    xr = ax.get_xlim()[1] - x0
-    ax.plot([x0 + 0.62 * xr, x0 + 0.62 * xr + 100000], [y0 + 12000, y0 + 12000], color='black', lw=2)
-    ax.text(x0 + 0.62 * xr + 50000, y0 + 20000, '100 km', ha='center', va='bottom', fontsize=8)
+    ax.text(-0.03, 1.04, letter, transform=ax.transAxes, fontsize=LETTER, fontweight='bold', va='top')
+    north_and_scale(ax)
 
 fig = plt.figure(figsize=(7.0, 8.0))
 gs = fig.add_gridspec(2, 2, height_ratios=[1.35, 1], hspace=0.42, wspace=0.05)
@@ -50,12 +60,12 @@ ax.minorticks_off()
 ax.axvline(1, color='#999999', lw=0.7, ls='--'); ax.axhline(1, color='#999999', lw=0.7, ls='--')
 ax.set_xlabel('District odds ratio, follow-up within 3 months')
 ax.set_ylabel('District odds ratio,\nsuspected liver cancer')
-ax.text(-0.09, 1.05, 'C', transform=ax.transAxes, fontsize=18, fontweight='bold', va='top')
+ax.text(-0.17, 1.14, 'C', transform=ax.transAxes, fontsize=LETTER, fontweight='bold', va='top')
 ax.spines[['top', 'right']].set_visible(False)
 fig.canvas.draw()
 mb = min(a_.get_position().y0 for a_ in fig.axes[:2])
-fig.legend(handles=handles, loc='upper center', bbox_to_anchor=(0.5, mb - 0.005), ncol=4, frameon=False, fontsize=8,
-           title='District odds ratio (1 = national average)', title_fontsize=8)
+fig.legend(handles=handles, loc='upper center', bbox_to_anchor=(0.5, mb - 0.005), ncol=4, frameon=False, fontsize=10,
+           title='District odds ratio (1 = national average)', title_fontsize=10)
 fig.savefig(F + '/Figure2.tif', dpi=1200, bbox_inches='tight', pil_kwargs={'compression': 'tiff_lzw'})
 from PIL import Image
 Image.MAX_IMAGE_PIXELS = None
@@ -84,7 +94,7 @@ ax.axhline(1, color='black', lw=0.7)
 ax.set_xscale('log'); ax.set_ylim(0, 4)
 ax.set_xlabel('Expected referrals, 2018–2024 (log scale)')
 ax.set_ylabel('Observed/expected referrals')
-ax.legend(frameon=False, fontsize=8, loc='upper right')
+ax.legend(frameon=False, fontsize=10, loc='upper right')
 ax.spines[['top', 'right']].set_visible(False)
 fig.savefig(F + '/Figure1.pdf', bbox_inches='tight')
 fig.savefig(F + '/Figure1_preview.png', dpi=200, bbox_inches='tight')
