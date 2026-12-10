@@ -24,3 +24,7 @@ Korean text is kept where it names source columns, districts, files or run messa
 
 ## Licence
 MIT (code only). Source statistics have their own terms of use.
+
+## Archived version
+
+Version 1.0.0 is archived at https://doi.org/10.5281/zenodo.25056231
